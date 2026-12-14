@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#211b35">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Leonida VI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14131f;color:#fff;font:16px system-ui}header{padding:30px 20px;background:linear-gradient(120deg,#433174,#ad4f83,#ef986b)}h1{margin:0;font-size:38px}nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px;position:sticky;top:0;background:#211b35;z-index:2}button,a.link{background:#34304a;color:white;border:1px solid #655578;border-radius:10px;padding:12px;font:inherit;cursor:pointer}button.active{background:#e7a1c9;color:#211b35}main{max-width:850px;margin:auto;padding:16px}section{display:none}section.active{display:block}a.link{display:block;text-decoration:none;margin:8px 0}small,p{color:#d1c9df}input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;background:#252337;color:white;border:1px solid #655578;border-radius:8px;font:inherit}textarea{min-height:120px}article,.card{background:#252337;padding:14px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap}label{display:block}label.check{display:flex;align-items:center;gap:10px;padding:8px}label.check input{width:auto;margin:0}a{color:#ffc1e0}.modebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.mapwrap{background:#173b4c;border-radius:14px;overflow:hidden;border:1px solid #496276}.mapwrap svg{display:block;width:100%;height:auto}.maplegend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.maplegend button{text-align:left;min-height:58px}.maplegend button.visited{background:#6d5a85;border-color:#d5b7ea}.regionpanel{margin-top:12px}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#433b5d;color:#f0d6ff;font-size:12px;margin-right:6px}.notice{padding:10px 12px;border-left:4px solid #e7a1c9;background:#252337;border-radius:8px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.online-map-card{background:#252337;border-radius:12px;padding:14px;margin-bottom:12px}.online-map-card h3{margin-top:0}@media(max-width:620px){.split{grid-template-columns:1fr}}footer{padding:20px;color:#aaa;font-size:12px}
+</style>
+<header><small>PERSONAL GAME COMPANION</small><h1>LEONIDA VI</h1>Explore. Discover. Remember.</header>
+<nav id="nav"></nav>
+<main>
+<section id="Home"><h2>Marc's headquarters</h2><p id="summary"></p><button onclick="show('Map')">Explore the map</button> <button onclick="show('Journal')">Write a journal entry</button><h3>Quick resources</h3><div id="quick"></div></section>
+<section id="Map"><h2>Leonida maps</h2><div class="modebar"><button id="offlineBtn" class="active" type="button">Offline atlas</button><button id="onlineBtn" type="button">Online interactive maps</button></div>
+<div id="offlineMap">
+<p class="notice"><strong>Works offline:</strong> this built-in atlas lets you select major regions, mark them visited, add notes, and track exploration without internet. It is a simplified regional atlas, not a street-accurate copy of IGN.</p>
+<div class="mapwrap">
+<svg viewBox="0 0 700 520" role="img" aria-label="Simplified offline map of Leonida major regions">
+<rect width="700" height="520" fill="#173b4c"/>
+<path d="M182 45 C260 20 390 40 455 95 C522 152 545 228 515 300 C490 360 430 395 360 405 C320 410 292 432 250 470 C208 455 180 430 164 392 C142 343 116 312 90 276 C63 239 77 192 105 160 C131 131 145 77 182 45Z" fill="#597565" stroke="#b8c79d" stroke-width="5"/>
+<path d="M382 405 C414 430 440 455 460 488" fill="none" stroke="#8aa27c" stroke-width="18" stroke-linecap="round" stroke-dasharray="28 16"/>
+<path d="M144 248 C220 221 273 201 344 188 C414 174 472 194 518 232" fill="none" stroke="#d7cfa9" stroke-width="5" opacity=".65" stroke-dasharray="11 9"/>
+<path d="M230 61 C250 121 273 176 304 230 C325 266 355 321 378 398" fill="none" stroke="#d7cfa9" stroke-width="4" opacity=".55" stroke-dasharray="10 8"/>
+<g class="poi" data-region="Mount Kalaga"><circle cx="220" cy="82" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="220" y="55" text-anchor="middle" fill="white" font-weight="700" font-size="18">Mount Kalaga</text></g>
+<g class="poi" data-region="Ambrosia"><circle cx="335" cy="155" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="335" y="130" text-anchor="middle" fill="white" font-weight="700" font-size="18">Ambrosia</text></g>
+<g class="poi" data-region="Port Gellhorn"><circle cx="160" cy="235" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="160" y="210" text-anchor="middle" fill="white" font-weight="700" font-size="18">Port Gellhorn</text></g>
+<g class="poi" data-region="Grassrivers"><circle cx="300" cy="300" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="300" y="274" text-anchor="middle" fill="white" font-weight="700" font-size="18">Grassrivers</text></g>
+<g class="poi" data-region="Vice City"><circle cx="470" cy="286" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="470" y="260" text-anchor="middle" fill="white" font-weight="700" font-size="18">Vice City</text></g>
+<g class="poi" data-region="Leonida Keys"><circle cx="430" cy="448" r="15" fill="#e7a1c9" stroke="#fff" stroke-width="4"/><text x="430" y="424" text-anchor="middle" fill="white" font-weight="700" font-size="18">Leonida Keys</text></g>
+<text x="20" y="500" fill="#aad0dd" font-size="14">OFFLINE REGIONAL ATLAS • SCHEMATIC / NOT TO SCALE</text>
+</svg>
+</div>
+<div class="maplegend" id="regionButtons"></div>
+<div class="regionpanel card" id="regionPanel"></div>
+</div>
+<div id="onlineMap" hidden>
+<p class="notice"><strong>Internet required:</strong> open the live interactive maps for detailed points of interest, markers, missions and community data.</p>
+<div class="online-map-card"><h3>IGN — Official GTA VI Guide Map</h3><p>Rockstar points players to IGN's official GTA VI guide, which includes an interactive map of Leonida.</p><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.ign.com/maps/gta-6/leonida">Open IGN Leonida map ↗</a></div>
+<div id="maps"></div>
+</div>
+</section>
+<section id="Journal"><h2>My journal</h2><form id="journal"><label>Date<input type="date" id="date" required></label><label>Title<input id="title" required maxlength="150"></label><label>Category<select id="category"><option>Discovery</option><option>Mission</option><option>Vehicle</option><option>Collectible</option><option>General</option></select></label><label>Location<input id="location"></label><label>Map or guide link<input id="url" type="url" placeholder="https://..."></label><label>Notes<textarea id="notes"></textarea></label><button type="submit">Save entry</button> <button type="button" id="cancel">Clear</button></form><h3>Saved entries</h3><input id="find" placeholder="Search journal"><div id="entries"></div></section>
+<section id="Tracker"><h2>My exploration goals</h2><form id="goalform"><input id="goal" required placeholder="Add a personal goal"><button>Add goal</button></form><div id="goals"></div></section>
+<section id="Resources"><h2>Resource library</h2><input id="search" placeholder="Search guides, maps, news…"><div id="resources"></div></section>
+<section id="Backup"><h2>Backup & restore</h2><p>Your journal, goals and offline-map progress stay in this browser on this device. Export regularly; clearing website data can erase them. No automatic iPhone/iPad sync.</p><button id="export">Export JSON backup</button><label>Restore backup (replaces current data)<input type="file" id="import" accept="application/json,.json"></label></section>
+</main>
+<footer>Unofficial fan companion. Offline atlas is a simplified original regional guide. External maps and guides belong to their respective providers.</footer>
+<script>
+const $=id=>document.getElementById(id), tabs=['Home','Map','Journal','Tracker','Resources','Backup'];
+const regionInfo={
+'Vice City':{desc:'The major urban center of Leonida. Use this page to track neighborhoods, missions, activities, businesses and discoveries as you add them.'},
+'Leonida Keys':{desc:'Island and coastal territory south of the mainland. Track visits, missions, boating, discoveries and lore.'},
+'Grassrivers':{desc:'Wetlands and wilderness region. Track wildlife, hidden areas, missions, mysteries and exploration.'},
+'Port Gellhorn':{desc:'A major destination on Leonida’s western side. Track locations, missions, businesses and activities.'},
+'Ambrosia':{desc:'An inland Leonida destination. Use this section for local missions, businesses, characters and lore.'},
+'Mount Kalaga':{desc:'Northern outdoor region and national-park territory. Track exploration, activities and discoveries.'}
+};
+let state={entries:[],goals:Object.keys(regionInfo).map(name=>({name,done:false})),regions:{}};let editing=null;
+try{const s=localStorage.getItem('leonida-v2')||localStorage.getItem('leonida-v1');if(s){const old=JSON.parse(s);state.entries=Array.isArray(old.entries)?old.entries:[];state.goals=Array.isArray(old.goals)?old.goals:state.goals;state.regions=old.regions||{}}}catch(e){alert('Saved data could not be loaded.')}
+Object.keys(regionInfo).forEach(r=>{if(!state.regions[r])state.regions[r]={visited:false,notes:''}});
+function save(){try{localStorage.setItem('leonida-v2',JSON.stringify(state))}catch(e){alert('Storage unavailable. Export a backup now.')}render()}
+function show(t){tabs.forEach(x=>{$(x).classList.toggle('active',x===t);$('nav'+x).classList.toggle('active',x===t)});window.scrollTo(0,0)}
+tabs.forEach(t=>{let b=document.createElement('button');b.id='nav'+t;b.textContent=t;b.onclick=()=>show(t);$('nav').append(b)});
+const links=[['IGN Leonida map','https://www.ign.com/maps/gta-6/leonida','Map'],['GTA Base map','https://www.gtabase.com/gta-6/map','Map'],['GTA Atlas','https://atlasgta.com/map/','Map'],['Leonida Maps','https://leonidamaps.app/map','Map'],['GTA Base','https://www.gtabase.com/gta-6/','Vehicles weapons guides'],['IGN Wiki','https://www.ign.com/wikis/gta-6','Missions guides'],['GTA Wiki','https://gta.wiki/','Encyclopedia'],['GTA BOOM','https://www.gtaboom.com/','Cheats tips'],['GTAForums','https://gtaforums.com/','Community'],['Reddit GTA VI','https://www.reddit.com/r/GTA6/','Community'],['Rockstar Newswire','https://www.rockstargames.com/newswire','News'],['Rockstar Support','https://support.rockstargames.com/','Support'],['Rockstar GTA VI','https://www.rockstargames.com/VI','Official']];
+function linklist(id,items){$(id).replaceChildren();items.forEach(([name,url,cat])=>{let a=document.createElement('a');a.className='link';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';let s=document.createElement('small');s.textContent=' — '+cat;a.append(s);$(id).append(a)})}
+linklist('maps',links.filter(x=>x[2]==='Map'&&x[0]!=='IGN Leonida map'));linklist('quick',links.slice(0,6));
+function resources(){linklist('resources',links.filter(x=>x.join(' ').toLowerCase().includes($('search').value.toLowerCase())))}$('search').oninput=resources;resources();
+$('offlineBtn').onclick=()=>{$('offlineMap').hidden=false;$('onlineMap').hidden=true;$('offlineBtn').classList.add('active');$('onlineBtn').classList.remove('active')};
+$('onlineBtn').onclick=()=>{$('offlineMap').hidden=true;$('onlineMap').hidden=false;$('onlineBtn').classList.add('active');$('offlineBtn').classList.remove('active')};
+let selectedRegion='Vice City';
+function drawRegions(){
+ $('regionButtons').replaceChildren();
+ Object.keys(regionInfo).forEach(name=>{let b=document.createElement('button');b.textContent=(state.regions[name].visited?'✓ ':'')+name;b.classList.toggle('visited',state.regions[name].visited);b.onclick=()=>{selectedRegion=name;drawRegionPanel()};$('regionButtons').append(b)});
+ document.querySelectorAll('.poi').forEach(g=>{g.style.cursor='pointer';g.onclick=()=>{selectedRegion=g.dataset.region;drawRegionPanel()}});
+ drawRegionPanel();
+}
+function drawRegionPanel(){const r=state.regions[selectedRegion],info=regionInfo[selectedRegion];$('regionPanel').innerHTML='';let h=document.createElement('h3');h.textContent=selectedRegion;let p=document.createElement('p');p.textContent=info.desc;let status=document.createElement('span');status.className='pill';status.textContent=r.visited?'Visited':'Not yet marked visited';let v=document.createElement('button');v.type='button';v.textContent=r.visited?'Mark not visited':'Mark visited';v.onclick=()=>{r.visited=!r.visited;save();drawRegions()};let label=document.createElement('label');label.textContent='Offline notes for this region';let ta=document.createElement('textarea');ta.value=r.notes||'';ta.placeholder='Things to do, places to revisit, discoveries...';let s=document.createElement('button');s.type='button';s.textContent='Save region notes';s.onclick=()=>{r.notes=ta.value;save();};let j=document.createElement('button');j.type='button';j.textContent='Add journal entry here';j.onclick=()=>{show('Journal');reset();$('location').value=selectedRegion;$('title').value=selectedRegion+' notes';};$('regionPanel').append(h,status,p,v,label,ta,s,j)}
+function reset(){editing=null;$('journal').reset();$('date').value=new Date().toLocaleDateString('en-CA');if(!$('date').value)$('date').value=new Date().toISOString().slice(0,10)}$('cancel').onclick=reset;reset();
+$('journal').onsubmit=e=>{e.preventDefault();let entry={id:editing||Date.now(),...Object.fromEntries(['date','title','category','location','url','notes'].map(k=>[k,$(k).value]))};state.entries=state.entries.filter(x=>x.id!==entry.id);state.entries.unshift(entry);reset();save()};
+function btn(name,fn){let b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;return b}
+function render(){ $('summary').textContent=state.entries.length+' journal entries · '+state.goals.filter(x=>x.done).length+'/'+state.goals.length+' goals completed · '+Object.values(state.regions).filter(x=>x.visited).length+'/6 major regions visited';$('entries').replaceChildren();state.entries.filter(x=>JSON.stringify(x).toLowerCase().includes($('find').value.toLowerCase())).forEach(x=>{let a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=x.title;p.textContent=[x.date,x.category,x.location,x.notes].filter(Boolean).join('\n');a.append(h,p);if(/^https?:\/\//i.test(x.url)){let l=document.createElement('a');l.href=x.url;l.target='_blank';l.rel='noopener';l.textContent='Open saved location ↗';a.append(l,document.createElement('p'))}a.append(btn('Edit',()=>{editing=x.id;['date','title','category','location','url','notes'].forEach(k=>$(k).value=x[k]||'');$('journal').scrollIntoView()}),btn('Delete',()=>{if(confirm('Delete this entry?')){state.entries=state.entries.filter(y=>y.id!==x.id);save()}}));$('entries').append(a)});$('goals').replaceChildren();state.goals.forEach((g,i)=>{let a=document.createElement('article'),l=document.createElement('label'),c=document.createElement('input');l.className='check';c.type='checkbox';c.checked=g.done;c.onchange=()=>{g.done=c.checked;save()};l.append(c,document.createTextNode(g.name));a.append(l,btn('Remove',()=>{state.goals.splice(i,1);save()}));$('goals').append(a)});drawRegions()}
+$('find').oninput=render;$('goalform').onsubmit=e=>{e.preventDefault();state.goals.push({name:$('goal').value,done:false});$('goal').value='';save()};
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='leonida-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.entries)||!Array.isArray(s.goals))throw Error();if(confirm('Replace your current journal, goals and map progress?')){state={entries:s.entries,goals:s.goals,regions:s.regions||{}};Object.keys(regionInfo).forEach(r=>{if(!state.regions[r])state.regions[r]={visited:false,notes:''}});reset();save()}}catch(e){alert('Invalid backup file')}};
+render();show('Home');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</html>
