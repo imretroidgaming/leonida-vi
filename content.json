@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "rockstar",
+      "name": "Rockstar Games",
+      "url": "https://www.rockstargames.com/VI",
+      "rights": "Third-party; link only",
+      "verification": "Reference link; live content not reviewed in this build"
+    },
+    {
+      "id": "news",
+      "name": "Rockstar Newswire",
+      "url": "https://www.rockstargames.com/newswire",
+      "rights": "Link only"
+    },
+    {
+      "id": "gn",
+      "name": "GameNative releases",
+      "url": "https://github.com/utkarshdalal/GameNative/releases",
+      "rights": "Link only"
+    },
+    {
+      "id": "ign",
+      "name": "IGN guide",
+      "url": "https://www.ign.com/wikis/gta-6",
+      "rights": "Link only"
+    },
+    {
+      "id": "yt",
+      "name": "Rockstar Games YouTube",
+      "url": "https://www.youtube.com/@RockstarGames",
+      "rights": "Link only"
+    }
+  ],
+  "entries": [
+    {
+      "id": "region-0",
+      "category": "Locations",
+      "title": "Vice City",
+      "summary": "Regional exploration reference: Urban setting.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "region-1",
+      "category": "Locations",
+      "title": "Leonida Keys",
+      "summary": "Regional exploration reference: Island region.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "region-2",
+      "category": "Locations",
+      "title": "Grassrivers",
+      "summary": "Regional exploration reference: Wetland region.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "region-3",
+      "category": "Locations",
+      "title": "Port Gellhorn",
+      "summary": "Regional exploration reference: Regional destination.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "region-4",
+      "category": "Locations",
+      "title": "Ambrosia",
+      "summary": "Regional exploration reference: Regional destination.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "region-5",
+      "category": "Locations",
+      "title": "Mount Kalaga",
+      "summary": "Regional exploration reference: Outdoor region.",
+      "source": "rockstar",
+      "status": "Starter reference; verify details against source"
+    },
+    {
+      "id": "pc1",
+      "category": "PC",
+      "title": "GameNative compatibility releases",
+      "summary": "Review release notes for compatibility-layer changes. No GTA VI compatibility claim is made.",
+      "source": "gn",
+      "status": "Reference only"
+    },
+    {
+      "id": "pc2",
+      "category": "PC",
+      "title": "Official PC announcements",
+      "summary": "Check official announcements for platform availability and patches. This beta does not establish current release status.",
+      "source": "news",
+      "status": "Reference only"
+    },
+    {
+      "id": "v1",
+      "category": "Videos",
+      "title": "Official video source",
+      "summary": "Video review pending; no transcript or video was reviewed for this beta.",
+      "source": "yt",
+      "status": "Awaiting review"
+    }
+  ]
+}
